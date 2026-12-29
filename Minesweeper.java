@@ -8,7 +8,7 @@ import javax.swing.border.EmptyBorder;
 public class Minesweeper{
     int BoardX = 9, BoardY = 9;
     int WhichDifficulty = 1;
-    JFrame frame = new JFrame();
+    JFrame frame = new JFrame("Minesweeper");
     JPanel up = new JPanel();
     JButton difficulty = new JButton();
     JButton easy = new JButton();
