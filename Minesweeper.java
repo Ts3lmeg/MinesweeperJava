@@ -10,6 +10,9 @@ public class Minesweeper{
     JFrame frame = new JFrame();
     JPanel up = new JPanel();
     JButton difficulty = new JButton();
+    JButton easy = new JButton();
+    JButton medium = new JButton();
+    JButton hard = new JButton();
     JButton reset = new JButton();
     JPanel middle = new JPanel();
     JLabel timer = new JLabel();
@@ -17,13 +20,19 @@ public class Minesweeper{
     JPanel down = new JPanel();
 
     JFrame Settings = new JFrame();
+    public void measure() {
+        up.setPreferredSize(new Dimension(BoardX * 30, 20));
+        middle.setPreferredSize(new Dimension(BoardX * 30, 60));
+        down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
+    }
     Minesweeper() {
+        measure();
         frame.setDefaultCloseOperation(frame.EXIT_ON_CLOSE);
         frame.setVisible(true);
         frame.setResizable(false);
-
-        up.setPreferredSize(new Dimension(BoardX * 30, 20));
-        up.setBackground(Color.red);
+        frame.setLocation(500,100);
+        
+        up.setBackground(Color.BLACK);
         up.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         difficulty.setText("Difficulty");
         difficulty.setPreferredSize(new Dimension(100,20));
@@ -40,8 +49,23 @@ public class Minesweeper{
                 Settings.setVisible(false);
             }
         });
-        Settings.setSize(100,20);
+        easy.setPreferredSize(new Dimension(100,20));
+        easy.setBackground(Color.black);
+        easy.setText("Easy");
+        easy.setForeground(Color.white);
+        medium.setPreferredSize(new Dimension(100,20));
+        medium.setBackground(Color.black);
+        medium.setText("Medium");
+        medium.setForeground(Color.white);
+        hard.setBackground(Color.black);
+        hard.setPreferredSize(new Dimension(100,20));
+        hard.setText("Hard");
+        hard.setForeground(Color.white);
         Settings.setUndecorated(true);
+        Settings.add(easy, BorderLayout.NORTH);
+        Settings.add(medium, BorderLayout.CENTER);
+        Settings.add(hard, BorderLayout.SOUTH);
+        Settings.pack();
         reset.setText("Reset");
         reset.setBackground(Color.black);
         reset.setForeground(Color.white);
@@ -50,13 +74,11 @@ public class Minesweeper{
         reset.setPreferredSize(new Dimension(100,20));
         up.add(difficulty);
         up.add(reset);
-        middle.setPreferredSize(new Dimension(BoardX * 30, 60));
         middle.setBackground(Color.blue);
         middle.add(timer);
         middle.add(bombcount);
         timer.setText("Test");
         bombcount.setText("Test");
-        down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
         down.setBackground(Color.green);
 
         frame.add(up, BorderLayout.NORTH);
