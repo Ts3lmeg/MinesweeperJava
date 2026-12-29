@@ -24,6 +24,7 @@ public class Minesweeper{
         up.setPreferredSize(new Dimension(BoardX * 30, 20));
         middle.setPreferredSize(new Dimension(BoardX * 30, 60));
         down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
+        frame.pack();
     }
     Minesweeper() {
         measure();
@@ -53,14 +54,31 @@ public class Minesweeper{
         easy.setBackground(Color.black);
         easy.setText("Easy");
         easy.setForeground(Color.white);
+        easy.addActionListener(e -> {
+            BoardX = 9;
+            BoardY = 9;
+            measure();
+        });
         medium.setPreferredSize(new Dimension(100,20));
         medium.setBackground(Color.black);
         medium.setText("Medium");
         medium.setForeground(Color.white);
+        medium.addActionListener(e -> {
+            BoardX = 16;
+            BoardY = 16;
+            measure();
+        });
+        
         hard.setBackground(Color.black);
         hard.setPreferredSize(new Dimension(100,20));
         hard.setText("Hard");
         hard.setForeground(Color.white);
+        hard.addActionListener(e -> {
+            BoardX = 30;
+            BoardY = 16;
+            measure();
+        });
+
         Settings.setUndecorated(true);
         Settings.add(easy, BorderLayout.NORTH);
         Settings.add(medium, BorderLayout.CENTER);
