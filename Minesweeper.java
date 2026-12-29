@@ -7,6 +7,7 @@ import javax.swing.border.EmptyBorder;
 
 public class Minesweeper{
     int BoardX = 9, BoardY = 9;
+    int WhichDifficulty = 1;
     JFrame frame = new JFrame();
     JPanel up = new JPanel();
     JButton difficulty = new JButton();
@@ -21,22 +22,26 @@ public class Minesweeper{
 
     JFrame Settings = new JFrame();
     public void measure() {
+        frame.setLocation(400,100);
         up.setPreferredSize(new Dimension(BoardX * 30, 20));
         middle.setPreferredSize(new Dimension(BoardX * 30, 60));
         down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
         frame.pack();
+        if (Settings.isVisible() == true) {
+            Point settingsLoc = difficulty.getLocationOnScreen();
+            Settings.setLocation(settingsLoc.x - 100, settingsLoc.y);
+        }
     }
     Minesweeper() {
         measure();
         frame.setDefaultCloseOperation(frame.EXIT_ON_CLOSE);
         frame.setVisible(true);
         frame.setResizable(false);
-        frame.setLocation(500,100);
         
         up.setBackground(Color.BLACK);
         up.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         difficulty.setText("Difficulty");
-        difficulty.setPreferredSize(new Dimension(100,20));
+        difficulty.setRolloverEnabled(false);
         difficulty.setBackground(Color.black);
         difficulty.setForeground(Color.white);
         difficulty.setMargin(new Insets(0, 0, 0, 0));
@@ -54,29 +59,41 @@ public class Minesweeper{
         easy.setBackground(Color.black);
         easy.setText("Easy");
         easy.setForeground(Color.white);
+        easy.setRolloverEnabled(false);
         easy.addActionListener(e -> {
-            BoardX = 9;
-            BoardY = 9;
-            measure();
+            if (WhichDifficulty != 1) {
+                WhichDifficulty = 1;
+                BoardX = 9;
+                BoardY = 9;
+                measure();
+                }
         });
         medium.setPreferredSize(new Dimension(100,20));
         medium.setBackground(Color.black);
         medium.setText("Medium");
         medium.setForeground(Color.white);
+        medium.setRolloverEnabled(false);
         medium.addActionListener(e -> {
-            BoardX = 16;
-            BoardY = 16;
-            measure();
+            if (WhichDifficulty != 2) {
+                WhichDifficulty = 2;
+                BoardX = 16;
+                BoardY = 16;
+                measure();
+                }
         });
         
         hard.setBackground(Color.black);
         hard.setPreferredSize(new Dimension(100,20));
         hard.setText("Hard");
         hard.setForeground(Color.white);
+        hard.setRolloverEnabled(false);
         hard.addActionListener(e -> {
-            BoardX = 30;
-            BoardY = 16;
-            measure();
+            if (WhichDifficulty != 3) {
+                WhichDifficulty = 3;
+                BoardX = 30;
+                BoardY = 16;
+                measure();
+            }
         });
 
         Settings.setUndecorated(true);
@@ -89,7 +106,7 @@ public class Minesweeper{
         reset.setForeground(Color.white);
         reset.setMargin(new Insets(0, 0, 0, 0));
         reset.setFont(new Font("Arial", Font.BOLD, 10));
-        reset.setPreferredSize(new Dimension(100,20));
+        reset.setRolloverEnabled(false);
         up.add(difficulty);
         up.add(reset);
         middle.setBackground(Color.blue);
