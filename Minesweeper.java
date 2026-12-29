@@ -12,6 +12,8 @@ public class Minesweeper{
     JButton difficulty = new JButton();
     JButton reset = new JButton();
     JPanel middle = new JPanel();
+    JLabel timer = new JLabel();
+    JLabel bombcount = new JLabel();
     JPanel down = new JPanel();
 
     JFrame Settings = new JFrame();
@@ -22,21 +24,38 @@ public class Minesweeper{
 
         up.setPreferredSize(new Dimension(BoardX * 30, 20));
         up.setBackground(Color.red);
-        up.setBorder(new EmptyBorder(null));
+        up.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
         difficulty.setText("Difficulty");
+        difficulty.setPreferredSize(new Dimension(100,20));
         difficulty.setBackground(Color.black);
         difficulty.setForeground(Color.white);
         difficulty.setMargin(new Insets(0, 0, 0, 0));
         difficulty.setFont(new Font("Arial", Font.BOLD, 10));
+        difficulty.addActionListener(e -> {
+            if (Settings.isVisible() == false) {
+                Point settingsLoc = difficulty.getLocationOnScreen();
+                Settings.setLocation(settingsLoc.x - 100, settingsLoc.y);
+                Settings.setVisible(true);
+            }else {
+                Settings.setVisible(false);
+            }
+        });
+        Settings.setSize(100,20);
+        Settings.setUndecorated(true);
         reset.setText("Reset");
         reset.setBackground(Color.black);
         reset.setForeground(Color.white);
         reset.setMargin(new Insets(0, 0, 0, 0));
         reset.setFont(new Font("Arial", Font.BOLD, 10));
+        reset.setPreferredSize(new Dimension(100,20));
         up.add(difficulty);
         up.add(reset);
         middle.setPreferredSize(new Dimension(BoardX * 30, 60));
         middle.setBackground(Color.blue);
+        middle.add(timer);
+        middle.add(bombcount);
+        timer.setText("Test");
+        bombcount.setText("Test");
         down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
         down.setBackground(Color.green);
 
