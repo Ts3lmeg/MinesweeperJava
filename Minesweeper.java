@@ -6,9 +6,11 @@ import javax.swing.border.Border;
 import javax.swing.border.EmptyBorder;
 
 public class Minesweeper{
-    int BoardX = 9, BoardY = 9;
+    boolean start = true;
+    int BoardX = 9, BoardY = 9, numBombs = 9;
     int WhichDifficulty = 1;
     JFrame frame = new JFrame("Minesweeper");
+    JPanel main = new JPanel();
     JPanel up = new JPanel();
     JButton difficulty = new JButton();
     JButton easy = new JButton();
@@ -26,12 +28,37 @@ public class Minesweeper{
         up.setPreferredSize(new Dimension(BoardX * 30, 20));
         middle.setPreferredSize(new Dimension(BoardX * 30, 60));
         down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
+        main.setSize(BoardX * 30, BoardY * 30 + 80);
+        main.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30 + 80));
         frame.pack();
         if (Settings.isVisible() == true) {
             Point settingsLoc = difficulty.getLocationOnScreen();
             Settings.setLocation(settingsLoc.x - 100, settingsLoc.y);
         }
     }
+    public class MinesweeperGrid {
+    Random rc = new Random();
+    public void MinesweeperGrid(int bx,int by, int cx, int cy, int bomb) {
+        int randomX, randomY;
+        int[][] value = new int[bx][by];
+        for (int i = 0; i < bomb; i ++) {
+            randomX = rc.nextInt(bx);
+            randomY = rc.nextInt(by);
+            if (randomX != cx || randomY != cy && value[randomX][randomY] < 9) {
+                value[randomX][randomY] = 9;
+                for (int a = -1; a <= 1; a ++) {
+                    for (int b = -1; b <= 1; b ++) {
+                        if (randomX + a >= 0 && randomX + a < bx && randomY + b >= 0 && randomY + b < by ) {
+                            value[randomX + a][randomY + b] ++;
+                        }
+                    }
+                }
+            }else {   
+                i --;
+            }
+        }
+    }
+}
     Minesweeper() {
         measure();
         frame.setDefaultCloseOperation(frame.EXIT_ON_CLOSE);
@@ -63,6 +90,7 @@ public class Minesweeper{
         easy.addActionListener(e -> {
             if (WhichDifficulty != 1) {
                 WhichDifficulty = 1;
+                numBombs = 10;
                 BoardX = 9;
                 BoardY = 9;
                 measure();
@@ -76,6 +104,7 @@ public class Minesweeper{
         medium.addActionListener(e -> {
             if (WhichDifficulty != 2) {
                 WhichDifficulty = 2;
+                numBombs = 40;
                 BoardX = 16;
                 BoardY = 16;
                 measure();
@@ -90,6 +119,7 @@ public class Minesweeper{
         hard.addActionListener(e -> {
             if (WhichDifficulty != 3) {
                 WhichDifficulty = 3;
+                numBombs = 99;
                 BoardX = 30;
                 BoardY = 16;
                 measure();
@@ -107,6 +137,9 @@ public class Minesweeper{
         reset.setMargin(new Insets(0, 0, 0, 0));
         reset.setFont(new Font("Arial", Font.BOLD, 10));
         reset.setRolloverEnabled(false);
+        reset.addActionListener(e -> {
+            start = true;
+        });
         up.add(difficulty);
         up.add(reset);
         middle.setBackground(Color.blue);
