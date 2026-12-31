@@ -25,6 +25,7 @@ public class Minesweeper{
     JPanel down = new JPanel();
     JPanel extraUseless = new JPanel();
     JLayeredPane[][] baseCell = new JLayeredPane[BoardY][BoardX]; 
+    boolean[][] flag = new boolean[BoardY][BoardX];
     JButton[][] firstLayer = new JButton[BoardY][BoardX];
     JButton[][] secondlayer = new JButton[BoardY][BoardX];
     int[][] value = new int[BoardX][BoardY];
@@ -85,10 +86,12 @@ public class Minesweeper{
         }
     }
     public void reset() {
+        
         down.removeAll();
         start = true;
         for (int i = 0; i < BoardY; i ++) {
             for (int I = 0; I < BoardX; I ++) {
+                flag[i][I] = false;
                 baseCell[i][I] = new JLayeredPane();
                 baseCell[i][I].setPreferredSize(new Dimension(30,30));
                 firstLayer[i][I] = new JButton();
@@ -98,7 +101,7 @@ public class Minesweeper{
                 firstLayer[i][I].setMargin(new Insets(0, 0, 0, 0));
                 secondlayer[i][I].setBounds(0,0,30,30);
                 secondlayer[i][I].setVisible(true);
-                secondlayer[i][I]. setBackground(new Color(190, 149, 190));
+                secondlayer[i][I].setBackground(new Color(190, 149, 190));
                 baseCell[i][I].add(firstLayer[i][I], JLayeredPane.DEFAULT_LAYER);
                 baseCell[i][I].add(secondlayer[i][I], JLayeredPane.PALETTE_LAYER);
                 down.add(baseCell[i][I]);   
@@ -112,10 +115,19 @@ public class Minesweeper{
                                 minesweeperSetValue(r, c);
                                 setTheValues();
                             }
-                            secondlayer[r][c].setVisible(false);
+                            if (flag[r][c] == false) {
+                                secondlayer[r][c].setVisible(false);
+                            }
                         }
                         if (SwingUtilities.isRightMouseButton(e)) {
-                            secondlayer[r][c].setBackground(Color.red);
+                            if (flag[r][c] == false) {
+                                flag[r][c] = true;
+                                secondlayer[r][c].setBackground(Color.red);
+                            }else {
+                                flag[r][c] = false;
+                                secondlayer[r][c].setBackground(new Color(190, 149, 190));
+                            }
+                            
                         }
                     }
                 });
