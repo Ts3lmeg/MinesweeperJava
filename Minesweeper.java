@@ -9,6 +9,7 @@ import java.util.concurrent.Flow;
 
     public class Minesweeper{
         boolean start = true;
+        int end = 0;
         int BoardX = 9, BoardY = 9, numBombs = 9;
         int WhichDifficulty = 1;
         int[][] minesweeperValue = new int[BoardX][BoardY];
@@ -32,7 +33,17 @@ import java.util.concurrent.Flow;
         int[][] value = new int[BoardX][BoardY];
 
         JFrame Settings = new JFrame();
-
+        public void win() {
+            end = 2;
+            for (int i = 0; i < BoardY; i ++) {
+                for (int I = 0; I < BoardX; I ++) {
+                    if (minesweeperValue[i][I] < 9 && secondlayer[i][I].isVisible() == true) {
+                        end = 0;
+                        return;
+                    }
+                }
+            }
+        }
         public void chord(int x, int y, int num) {
             for (int a = -1; a <= 1; a ++) {
                 for (int b = -1; b <= 1; b ++) {
@@ -175,9 +186,17 @@ import java.util.concurrent.Flow;
                                     minesweeperSetValue(c, r);
                                     setTheValues();
                                 }
-                                if (flag[r][c] == false) {
+                                if (flag[r][c] == false && end == 0) {
                                     secondlayer[r][c].setVisible(false);
                                     zeros(c, r);
+                                    if (firstLayer[r][c].getText().equals("B")) {
+                                        end = 1;
+                                        firstLayer[r][c].setBackground(Color.red);
+                                    }
+                                    win();
+                                    if (end == 2) {
+                                        firstLayer[r][c].setBackground(Color.green);
+                                    }
                                 }
                             }
                             if (SwingUtilities.isRightMouseButton(e)) {
