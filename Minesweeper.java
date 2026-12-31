@@ -10,6 +10,7 @@ public class Minesweeper{
     boolean start = true;
     int BoardX = 9, BoardY = 9, numBombs = 9;
     int WhichDifficulty = 1;
+    int[][] minesweeperValue = new int[BoardX][BoardY];
     JFrame frame = new JFrame("Minesweeper");
     JPanel main = new JPanel();
     JPanel up = new JPanel();
@@ -29,6 +30,42 @@ public class Minesweeper{
     int[][] value = new int[BoardX][BoardY];
 
     JFrame Settings = new JFrame();
+    public void minesweeperSetValue(int cx, int cy) {
+        Random rand = new Random();
+        minesweeperValue = new int[BoardY][BoardX];
+        int x, y;
+        for (int i = 0; i < numBombs; i ++) {
+            x = rand.nextInt(BoardX);
+            y = rand.nextInt(BoardY);
+            if ((x != cx || y != cy) && minesweeperValue[y][x] < 9) {
+                minesweeperValue[y][x] = 9;
+                for (int a = -1; a <= 1; a ++) {
+                    for (int b = -1; b <= 1; b ++) {
+                        if (x + a >= 0 && x + a < BoardX && y + b >= 0 && y + b < BoardY) {
+                            minesweeperValue[y + b][x + a] ++;
+                        }
+                    }
+                }
+            }else {
+                i --;
+            }
+        }
+        
+    }
+    public void setTheValues() {
+        for (int i = 0; i < BoardY; i ++) {
+            for (int I = 0; I < BoardX; I ++) {
+                if (minesweeperValue[i][I] >= 9) {
+                    firstLayer[i][I].setText("B");
+                }else if(minesweeperValue[i][I] == 0) {
+                    firstLayer[i][I].setText("");
+                }
+                else {
+                    firstLayer[i][I].setText(Integer.toString(minesweeperValue[i][I]));
+                }
+            }
+        }
+    }
     public void measure() {
         down.setLayout(new GridLayout(BoardY,BoardX, 0, 0));
         baseCell = new JLayeredPane[BoardY][BoardX];
@@ -47,34 +84,6 @@ public class Minesweeper{
             Settings.setLocation(settingsLoc.x - 110, settingsLoc.y);
         }
     }
-    public void MinesweeperGrid(int cx, int cy) {
-    measure();
-    reset();
-    Random rc = new Random();
-        int randomX, randomY;
-        for (int i = 0; i <= numBombs; i ++) {
-            randomX = rc.nextInt(BoardX);
-            randomY = rc.nextInt(BoardY);
-            if (randomX != cx || randomY != cy && value[randomX][randomY] < 9) {
-                value[randomY][randomX] = 9;
-                for (int a = -1; a <= 1; a ++) {
-                    for (int b = -1; b <= 1; b ++) {
-                        if (randomX + a >= 0 && randomX + a < BoardX && randomY + b >= 0 && randomY + b < BoardY ) {
-                            value[randomY + b][randomX + a] ++;
-                        }
-                    }
-                }
-            }else {   
-                i --;
-            }
-    }
-    for (int i = 0; i < BoardY; i ++) {
-            for (int I = 0; I < BoardX; I ++) {
-                secondlayer[i][I] = new JButton();
-                secondlayer[i][I].setText(Integer.toString(value[i][I]));
-                }
-            }
-}
     public void reset() {
         down.removeAll();
         start = true;
@@ -82,32 +91,38 @@ public class Minesweeper{
             for (int I = 0; I < BoardX; I ++) {
                 baseCell[i][I] = new JLayeredPane();
                 baseCell[i][I].setPreferredSize(new Dimension(30,30));
-                baseCell[i][I].setBackground(Color.red);
                 firstLayer[i][I] = new JButton();
+                firstLayer[i][I].setBackground(Color.pink);;
                 secondlayer[i][I] = new JButton();
-                firstLayer[i][I].setText(Integer.toString(value[i][I]));
                 firstLayer[i][I].setBounds(0,0,30,30);
                 firstLayer[i][I].setMargin(new Insets(0, 0, 0, 0));
                 secondlayer[i][I].setBounds(0,0,30,30);
                 secondlayer[i][I].setVisible(true);
-                secondlayer[i][I].setBackground(Color.pink);
+                secondlayer[i][I]. setBackground(new Color(190, 149, 190));
                 baseCell[i][I].add(firstLayer[i][I], JLayeredPane.DEFAULT_LAYER);
                 baseCell[i][I].add(secondlayer[i][I], JLayeredPane.PALETTE_LAYER);
-                down.add(baseCell[i][I]);
+                down.add(baseCell[i][I]);   
                 int r = i, c = I;
                 secondlayer[i][I].addMouseListener(new MouseAdapter() {
                     @Override
                     public void mousePressed(MouseEvent e) {
                         if (SwingUtilities.isLeftMouseButton(e)) {
                             if (start == true) {
-                                MinesweeperGrid(c, r); 
                                 start = false;
+                                minesweeperSetValue(r, c);
+                                setTheValues();
                             }
+                            secondlayer[r][c].setVisible(false);
+                        }
+                        if (SwingUtilities.isRightMouseButton(e)) {
+                            secondlayer[r][c].setBackground(Color.red);
                         }
                     }
                 });
             }
         }
+        down.revalidate();
+        down.repaint();;
     }
     Minesweeper() {
         measure();
