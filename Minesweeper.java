@@ -32,6 +32,31 @@ import java.util.concurrent.Flow;
         int[][] value = new int[BoardX][BoardY];
 
         JFrame Settings = new JFrame();
+
+        public void chord(int x, int y, int num) {
+            for (int a = -1; a <= 1; a ++) {
+                for (int b = -1; b <= 1; b ++) {
+                    if (x + a >= 0 && x + a < BoardX && y + b >= 0 && y + b < BoardY) {
+                        if (flag[y + b][x + a] == true) {
+                            num --;
+                        }
+                    }
+                }
+            }
+            if (num == 0) {
+                for (int a = -1 ; a <= 1 ; a ++) {
+                    for (int b = -1; b <= 1; b ++) {
+                        if (x + a >= 0 && x + a < BoardX && y + b >= 0 && y + b < BoardY) {
+                            if (flag[y + b][x + a] == false) {
+                                secondlayer[y + b][x + a].setVisible(false);
+                                zeros(x + a, y + b);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         public void zeros(int x, int y) {
             Queue<int[]> queue = new LinkedList<>();
             if (minesweeperValue[y][x] == 0) {
@@ -133,6 +158,14 @@ import java.util.concurrent.Flow;
                     baseCell[i][I].add(secondlayer[i][I], JLayeredPane.PALETTE_LAYER);
                     down.add(baseCell[i][I]);   
                     int r = i, c = I;
+                    firstLayer[i][I].addMouseListener(new MouseAdapter() {
+                        @Override
+                        public void mousePressed(MouseEvent e) {
+                            if (SwingUtilities.isLeftMouseButton(e)) {
+                                chord(c, r, minesweeperValue[r][c]);
+                            }
+                        }
+                    });
                     secondlayer[i][I].addMouseListener(new MouseAdapter() {
                         @Override
                         public void mousePressed(MouseEvent e) {
