@@ -8,11 +8,15 @@ import java.util.concurrent.Flow;
     import javax.swing.border.EmptyBorder;
 
     public class Minesweeper{
+        Point Loc2 = new Point();
+        Border WhiteBorder = BorderFactory.createLineBorder(Color.white ,1);
         boolean start = true;
-        int end = 0;
+        int end = 0, Xwidth = 300;
         int BoardX = 9, BoardY = 9, numBombs = 9;
         int WhichDifficulty = 1;
         int[][] minesweeperValue = new int[BoardX][BoardY];
+        JFrame WinOrLost = new JFrame();
+        JLabel WoL = new JLabel();
         JFrame frame = new JFrame("Minesweeper");
         JPanel main = new JPanel();
         JPanel up = new JPanel();
@@ -43,6 +47,14 @@ import java.util.concurrent.Flow;
                     }
                 }
             }
+            if (end == 2) {
+                WoL.setText("You win!");
+                WoL.setForeground(Color.green);
+                Loc2 = frame.getLocationOnScreen();
+                WinOrLost.setLocation(Loc2.x + Xwidth, Loc2.y);
+                WinOrLost.pack();
+                WinOrLost.setVisible(true);
+            }
         }
         public void chord(int x, int y, int num) {
             for (int a = -1; a <= 1; a ++) {
@@ -60,12 +72,23 @@ import java.util.concurrent.Flow;
                         if (x + a >= 0 && x + a < BoardX && y + b >= 0 && y + b < BoardY) {
                             if (flag[y + b][x + a] == false) {
                                 secondlayer[y + b][x + a].setVisible(false);
+                                if (minesweeperValue[y + b][x + a] >= 9) {
+                                    end = 1;
+                                    WoL.setText("You lost!");
+                                    WoL.setForeground(Color.red);
+                                    Loc2 = frame.getLocationOnScreen();
+                                    WinOrLost.setLocation(Loc2.x + Xwidth, Loc2.y);
+                                    WinOrLost.pack();
+                                    WinOrLost.setVisible(true);
+                                    firstLayer[y + b][x + a].setBackground(Color.red);
+                                }
                                 zeros(x + a, y + b);
                             }
                         }
                     }
                 }
             }
+            win();
         }
 
         public void zeros(int x, int y) {
@@ -150,7 +173,8 @@ import java.util.concurrent.Flow;
             }
         }
         public void reset() {
-            
+            WinOrLost.setVisible(false);
+            end = 0;
             down.removeAll();
             start = true;
             for (int i = 0; i < BoardY; i ++) {
@@ -191,11 +215,15 @@ import java.util.concurrent.Flow;
                                     zeros(c, r);
                                     if (firstLayer[r][c].getText().equals("B")) {
                                         end = 1;
+                                        WoL.setText("You lost!");
+                                        WoL.setForeground(Color.red);
+                                        Loc2 = frame.getLocationOnScreen();
+                                        WinOrLost.setLocation(Loc2.x + Xwidth, Loc2.y);
+                                        WinOrLost.pack();
+                                        WinOrLost.setVisible(true);
                                         firstLayer[r][c].setBackground(Color.red);
-                                    }
-                                    win();
-                                    if (end == 2) {
-                                        firstLayer[r][c].setBackground(Color.green);
+                                    }else {
+                                        win();
                                     }
                                 }
                             }
@@ -219,6 +247,17 @@ import java.util.concurrent.Flow;
         Minesweeper() {
             measure();
             reset();
+            WoL.setFont(new Font("Arial", Font.BOLD, 15));
+            WoL.setBackground(Color.BLACK);
+            WoL.setForeground(Color.WHITE);
+            WoL.setOpaque(true);
+            WinOrLost.setUndecorated(true);
+            WinOrLost.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));
+            WinOrLost.getContentPane().setBackground(Color.BLACK);
+            WinOrLost.setLocationRelativeTo(frame);
+            WinOrLost.add(WoL);
+            WinOrLost.pack();
+
             frame.getContentPane().setBackground(Color.black);;
             frame.setDefaultCloseOperation(frame.EXIT_ON_CLOSE);
             frame.setVisible(true);
@@ -249,6 +288,7 @@ import java.util.concurrent.Flow;
             easy.addActionListener(e -> {
                 if (WhichDifficulty != 1) {
                     WhichDifficulty = 1;
+                    Xwidth = 300;
                     numBombs = 10;
                     BoardX = 9;
                     BoardY = 9;
@@ -264,6 +304,7 @@ import java.util.concurrent.Flow;
             medium.addActionListener(e -> {
                 if (WhichDifficulty != 2) {
                     WhichDifficulty = 2;
+                    Xwidth = 510;  
                     numBombs = 40;
                     BoardX = 16;
                     BoardY = 16;
@@ -280,6 +321,7 @@ import java.util.concurrent.Flow;
             hard.addActionListener(e -> {
                 if (WhichDifficulty != 3) {
                     WhichDifficulty = 3;
+                    Xwidth = 930;
                     numBombs = 99;
                     BoardX = 30;
                     BoardY = 16;
