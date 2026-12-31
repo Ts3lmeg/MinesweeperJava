@@ -30,8 +30,8 @@ public class Minesweeper{
 
     JFrame Settings = new JFrame();
     public void measure() {
-        down.removeAll();
         down.setLayout(new GridLayout(BoardY,BoardX, 0, 0));
+        baseCell = new JLayeredPane[BoardY][BoardX];
         value = new int[BoardY][BoardX];
         firstLayer = new JButton[BoardY][BoardX];
         secondlayer = new JButton[BoardY][BoardX];
@@ -48,6 +48,8 @@ public class Minesweeper{
         }
     }
     public void MinesweeperGrid(int cx, int cy) {
+    measure();
+    reset();
     Random rc = new Random();
         int randomX, randomY;
         for (int i = 0; i <= numBombs; i ++) {
@@ -68,16 +70,19 @@ public class Minesweeper{
     }
     for (int i = 0; i < BoardY; i ++) {
             for (int I = 0; I < BoardX; I ++) {
-                firstLayer[i][I].setText(Integer.toString(value[i][I]));
+                secondlayer[i][I] = new JButton();
+                secondlayer[i][I].setText(Integer.toString(value[i][I]));
                 }
             }
 }
     public void reset() {
+        down.removeAll();
         start = true;
         for (int i = 0; i < BoardY; i ++) {
             for (int I = 0; I < BoardX; I ++) {
                 baseCell[i][I] = new JLayeredPane();
                 baseCell[i][I].setPreferredSize(new Dimension(30,30));
+                baseCell[i][I].setBackground(Color.red);
                 firstLayer[i][I] = new JButton();
                 secondlayer[i][I] = new JButton();
                 firstLayer[i][I].setText(Integer.toString(value[i][I]));
@@ -95,10 +100,9 @@ public class Minesweeper{
                     public void mousePressed(MouseEvent e) {
                         if (SwingUtilities.isLeftMouseButton(e)) {
                             if (start == true) {
-                                MinesweeperGrid(c, r); //asdasd
+                                MinesweeperGrid(c, r); 
                                 start = false;
                             }
-                            secondlayer[r][c].setVisible(false);
                         }
                     }
                 });
