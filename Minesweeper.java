@@ -18,14 +18,23 @@
             int BoardX = 9, BoardY = 9, numBombs = 9, countingBomb = numBombs;
             int WhichDifficulty = 1;
             int[][] minesweeperValue = new int[BoardX][BoardY];
+            int mainSize = 30;
             JFrame WinOrLost = new JFrame();
             JLabel WoL = new JLabel();
+            JLabel easyTime = new JLabel();
+            JLabel mediumTime = new JLabel();
+            JLabel hardTime = new JLabel();
             JFrame frame = new JFrame("Minesweeper");
             JPanel mainGame = new JPanel();
             JPanel up = new JPanel();
             JButton settingsButton = new JButton();
+            JPanel SettingsPanel = new JPanel();
             JPanel DifficultyPanel = new JPanel();
             JLabel DifficultyLabel = new JLabel();
+            JPanel SizePanel = new JPanel();
+            JLabel SizeLabel = new JLabel();
+            JButton SizeButton = new JButton();
+            JFormattedTextField Size = new JFormattedTextField();
             JButton easy = new JButton();
             JButton medium = new JButton();
             JButton hard = new JButton();
@@ -34,7 +43,6 @@
             JLabel timer = new JLabel();
             JLabel bombcount = new JLabel();
             JPanel down = new JPanel();
-            JPanel extraUseless = new JPanel();
             JLayeredPane[][] baseCell = new JLayeredPane[BoardY][BoardX]; 
             boolean[][] flag = new boolean[BoardY][BoardX];
             JButton[][] firstLayer = new JButton[BoardY][BoardX];
@@ -186,6 +194,7 @@
                         else {
                             firstLayer[i][I].setText(Integer.toString(minesweeperValue[i][I]));
                         }
+                        firstLayer[i][I].setFont(new Font("Arial", Font.BOLD, mainSize / 2));
                     }
                 }
             }
@@ -197,11 +206,11 @@
                 firstLayer = new JButton[BoardY][BoardX];
                 secondlayer = new JButton[BoardY][BoardX];
                 frame.setLocation(400,100); 
-                up.setPreferredSize(new Dimension(BoardX * 30, 20));
-                middle.setPreferredSize(new Dimension(BoardX * 30, 60));
-                down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
-                mainGame.setSize(BoardX * 30, BoardY * 30 + 90);
-                mainGame.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30 + 80));
+                up.setPreferredSize(new Dimension(BoardX * mainSize, mainSize / 3 * 2));
+                middle.setPreferredSize(new Dimension(BoardX * mainSize, mainSize * 2));
+                down.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize));
+                mainGame.setSize(BoardX * mainSize, BoardY * mainSize + 90);
+                mainGame.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize + (mainSize / 3) * 2 + mainSize * 2));
                 frame.pack();
                 if (SettingsFrame.isVisible() == true) {
                     Point settingsLoc = settingsButton.getLocationOnScreen();
@@ -221,13 +230,13 @@
                 for (int i = 0; i < BoardY; i ++) {
                     for (int I = 0; I < BoardX; I ++) {
                         baseCell[i][I] = new JLayeredPane();
-                        baseCell[i][I].setPreferredSize(new Dimension(30,30));
+                        baseCell[i][I].setPreferredSize(new Dimension(mainSize,mainSize));
                         firstLayer[i][I] = new JButton();
                         firstLayer[i][I].setBackground(Color.pink);;
                         secondlayer[i][I] = new JButton();
-                        firstLayer[i][I].setBounds(0,0,30,30);
+                        firstLayer[i][I].setBounds(0,0,mainSize,mainSize);
                         firstLayer[i][I].setMargin(new Insets(0, 0, 0, 0));
-                        secondlayer[i][I].setBounds(0,0,30,30);
+                        secondlayer[i][I].setBounds(0,0,mainSize,mainSize);
                         secondlayer[i][I].setVisible(true);
                         secondlayer[i][I].setBackground(new Color(190, 149, 190));
                         baseCell[i][I].add(firstLayer[i][I], JLayeredPane.DEFAULT_LAYER);
@@ -294,7 +303,7 @@
             Minesweeper() {
                 measure();
                 reset();
-                WoL.setFont(new Font("Arial", Font.BOLD, 15));
+                WoL.setFont(new Font("Arial", Font.BOLD, mainSize / 2));
                 WoL.setBackground(Color.BLACK);
                 WoL.setForeground(Color.WHITE);
                 WoL.setOpaque(true);
@@ -317,7 +326,7 @@
                 settingsButton.setBackground(Color.black);
                 settingsButton.setForeground(Color.white);
                 settingsButton.setMargin(new Insets(0, 0, 0, 0));
-                settingsButton.setFont(new Font("Arial", Font.BOLD, 10));
+                settingsButton.setFont(new Font("Arial", Font.BOLD, mainSize / 3));
                 settingsButton.addActionListener(e -> {
                     if (SettingsFrame.isVisible() == false) {
                         Point settingsLoc = settingsButton.getLocationOnScreen();
@@ -380,28 +389,66 @@
                     }
                 });
                 DifficultyLabel.setText("Difficulty:");
-                DifficultyLabel.setFont(new Font("Arial", Font.BOLD, 10));
+                DifficultyLabel.setFont(new Font("Arial", Font.BOLD,10));
                 DifficultyLabel.setForeground(Color.white);
                 DifficultyPanel.setBackground(Color.black);
                 DifficultyPanel.setOpaque(true);
-                DifficultyPanel.setLayout(new GridLayout(4,1));
+                DifficultyPanel.setLayout(new GridLayout(0,1));
                 DifficultyPanel.add(DifficultyLabel);
                 DifficultyPanel.add(easy);
                 DifficultyPanel.add(medium);
                 DifficultyPanel.add(hard);
-                DifficultyPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
-                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+                DifficultyPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
+                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                DifficultyPanel.setPreferredSize(new Dimension(400,30));
+                DifficultyPanel.setMaximumSize(new Dimension(400,30));
                 SettingsUpLabel.setText("Settings");
-                SettingsFrame.add(DifficultyPanel);
+                SettingsUpLabel.setForeground(Color.white);
+                SettingsUpLabel.setFont(new Font("Arial", Font.BOLD, 30));
+                SettingsUpLabel.setBorder(BorderFactory.createEmptyBorder(30, 20,30,0));
+                SizeLabel.setFont(new Font("Arial", Font.BOLD, 10));
+                SizeLabel.setText("Size:");
+                SizeLabel.setForeground(Color.WHITE);
+                Size.setPreferredSize(new Dimension(282,20));
+                SizeButton.setText("Save");
+                SizeButton.setBackground(Color.black);
+                SizeButton.setForeground(Color.white);
+                SizeButton.setFont(new Font("Arial", Font.BOLD, 10));
+                SizeButton.setBorder(BorderFactory.createLineBorder(Color.white, 1));
+                SizeButton.addActionListener(e -> {
+                    try {
+                        mainSize = Integer.parseInt(Size.getText());
+                        measure();
+                        reset();
+                        return ;
+                    }catch (NumberFormatException a){
+                        return;
+                    }
+
+                });
+                SizePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
+                SizePanel.setBackground(Color.BLACK);
+                SizePanel.setOpaque(true);
+                SizePanel.add(SizeLabel);
+                SizePanel.add(Size);
+                SizePanel.add(SizeButton);
+                SizePanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                SettingsPanel.setLayout(new BoxLayout(SettingsPanel, BoxLayout.Y_AXIS));
+                SettingsPanel.setPreferredSize(new Dimension(400,300));
+                SettingsPanel.add(SettingsUpLabel);
+                SettingsPanel.add(DifficultyPanel);
+                SettingsPanel.add(SizePanel);
+                SettingsPanel.setBackground(Color.black);
+                SettingsPanel.setOpaque(true);
+                SettingsFrame.add(SettingsPanel);
                 SettingsFrame.setUndecorated(true);
-                SettingsFrame.setLayout(new GridLayout(3,1, 5, 5));
-                SettingsFrame.setBackground(Color.BLACK);
+                SettingsFrame.getContentPane().setBackground(Color.BLACK);
                 SettingsFrame.pack();
                 reset.setText("Reset");
                 reset.setBackground(Color.black);
                 reset.setForeground(Color.white);
                 reset.setMargin(new Insets(0, 0, 0, 0));
-                reset.setFont(new Font("Arial", Font.BOLD, 10));
+                reset.setFont(new Font("Arial", Font.BOLD, mainSize / 3));
                 reset.setRolloverEnabled(false);
                 reset.addActionListener(e -> {
                     start = true;
@@ -416,16 +463,14 @@
                 timer.setText("0");
                 timer.setBackground(Color.black);
                 timer.setForeground(Color.white);
-                timer.setFont(new Font("Arial", Font.BOLD, 15));
+                timer.setFont(new Font("Arial", Font.BOLD, mainSize / 2));
                 timer.setOpaque(true);
                 bombcount.setText(Integer.toString(countingBomb));
                 bombcount.setBackground(Color.BLACK);
                 bombcount.setForeground(Color.white);
                 bombcount.setOpaque(true);
-                bombcount.setFont(new Font("Arial", Font.BOLD, 15));
+                bombcount.setFont(new Font("Arial", Font.BOLD, mainSize / 2));
                 down.setBackground(Color.green);
-                extraUseless.setPreferredSize(new Dimension(BoardX ,10));
-
                 mainGame.setBackground(Color.gray);
                 mainGame.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
                 mainGame.add(up, BorderLayout.NORTH);
@@ -433,7 +478,7 @@
                 mainGame.add(down, BorderLayout.SOUTH);
                 frame.add(mainGame);
                 frame.setForeground(Color.gray);
-                frame.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));
+                frame.setLayout(new FlowLayout(FlowLayout.CENTER, mainSize / 3, mainSize / 3));
                 frame.pack();
             }
             
