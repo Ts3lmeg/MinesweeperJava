@@ -28,6 +28,7 @@
             JPanel mainGame = new JPanel();
             JPanel up = new JPanel();
             JButton settingsButton = new JButton();
+            JButton close = new JButton();
             JPanel SettingsPanel = new JPanel();
             JPanel DifficultyPanel = new JPanel();
             JLabel DifficultyLabel = new JLabel();
@@ -40,7 +41,11 @@
             JButton hard = new JButton();
             JButton reset = new JButton();
             JPanel middle = new JPanel();
+            JPanel timerPanel = new JPanel();
+            JLabel timerWord = new JLabel();
             JLabel timer = new JLabel();
+            JPanel bombCountPanel= new JPanel();
+            JLabel bombCountWord = new JLabel(); 
             JLabel bombcount = new JLabel();
             JPanel down = new JPanel();
             JLayeredPane[][] baseCell = new JLayeredPane[BoardY][BoardX]; 
@@ -60,6 +65,13 @@
 
             });
 
+            public void showAll() {
+                for (int i = 0; i < BoardY; i ++) {
+                    for (int I = 0; I < BoardX; I ++) {
+                        secondlayer[i][I].setVisible(false);
+                    }
+                }
+            }
 
             public void music(String name) {
                 try(AudioInputStream audio = AudioSystem.getAudioInputStream(new File("Musics/" + name))) {
@@ -79,15 +91,18 @@
                 }
             }
             public void win() {
-                end = 2;
-                for (int i = 0; i < BoardY; i ++) {
-                    for (int I = 0; I < BoardX; I ++) {
-                        if (minesweeperValue[i][I] < 9 && secondlayer[i][I].isVisible() == true) {
-                            end = 0;
-                            return;
+                if (end != 1) {
+                    end = 2;
+                    for (int i = 0; i < BoardY; i ++) {
+                        for (int I = 0; I < BoardX; I ++) {
+                            if (minesweeperValue[i][I] < 9 && secondlayer[i][I].isVisible() == true) {
+                                end = 0;
+                                return;
+                            }
                         }
                     }
                 }
+                
                 if (end == 2) {
                     Time.stop();
                     bombcount.setText("0");
@@ -127,6 +142,8 @@
                                         WinOrLost.pack();
                                         WinOrLost.setVisible(true);
                                         firstLayer[y + b][x + a].setBackground(Color.red);
+                                        firstLayer[y + b][x + a].setForeground(Color.white);
+                                        showAll();
                                     }
                                     zeros(x + a, y + b);
                                 }
@@ -196,27 +213,28 @@
                         else {
                             firstLayer[i][I].setText(Integer.toString(minesweeperValue[i][I]));
                         }
-                        firstLayer[i][I].setFont(new Font("Arial", Font.BOLD, mainSize / 2));
+                        firstLayer[i][I].setFont(new Font("Courier New", Font.BOLD, mainSize / 2));
+                        firstLayer[i][I].setForeground(Color.white);
                     }
                 }
             }
             public void measure() {
+                close.setFont(new Font("Courier New", Font.BOLD, mainSize / 3));
+                reset.setFont(new Font("Courier New", Font.BOLD, mainSize / 3));
+                settingsButton.setFont(new Font("Courier New", Font.BOLD, mainSize / 3));
+                down.setBorder(BorderFactory.createLineBorder(Color.white, 1));
                 down.setLayout(new GridLayout(BoardY,BoardX, 0, 0));
                 flag = new boolean[BoardY][BoardX];
                 baseCell = new JLayeredPane[BoardY][BoardX];
                 value = new int[BoardY][BoardX];
                 firstLayer = new JButton[BoardY][BoardX];
                 secondlayer = new JButton[BoardY][BoardX];
-                frame.setLocation(500,100); 
-                up.setPreferredSize(new Dimension(BoardX * mainSize, mainSize / 3 * 2));
+                up.setPreferredSize(new Dimension(BoardX * mainSize, mainSize));
                 middle.setPreferredSize(new Dimension(BoardX * mainSize, mainSize * 2));
                 down.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize));
                 mainGame.setSize(BoardX * mainSize, BoardY * mainSize + 90);
-                mainGame.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize + (mainSize / 3) * 2 + mainSize * 2));
+                mainGame.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize + (mainSize / 3) * 2 + mainSize * 2 + mainSize / 3));
                 frame.pack();
-                if (SettingsFrame.isVisible() == true) {
-                    SettingsFrame.setLocation(200,100); 
-                }
             }
             public void reset() {
                 Time.stop();
@@ -233,13 +251,15 @@
                         baseCell[i][I] = new JLayeredPane();
                         baseCell[i][I].setPreferredSize(new Dimension(mainSize,mainSize));
                         firstLayer[i][I] = new JButton();
-                        firstLayer[i][I].setBackground(Color.pink);;
+                        firstLayer[i][I].setBackground(Color.black);;
                         secondlayer[i][I] = new JButton();
                         firstLayer[i][I].setBounds(0,0,mainSize,mainSize);
+                        firstLayer[i][I].setBorder(BorderFactory.createLineBorder(Color.black, 0));
                         firstLayer[i][I].setMargin(new Insets(0, 0, 0, 0));
-                        secondlayer[i][I].setBounds(0,0,mainSize,mainSize);
+                        secondlayer[i][I].setBounds(0,0,mainSize - 1,mainSize - 1);
                         secondlayer[i][I].setVisible(true);
-                        secondlayer[i][I].setBackground(new Color(190, 149, 190));
+                        secondlayer[i][I].setBackground(Color.black);
+                        secondlayer[i][I].setBorder(BorderFactory.createLineBorder(Color.white, 1));
                         baseCell[i][I].add(firstLayer[i][I], JLayeredPane.DEFAULT_LAYER);
                         baseCell[i][I].add(secondlayer[i][I], JLayeredPane.PALETTE_LAYER);
                         down.add(baseCell[i][I]);   
@@ -276,6 +296,8 @@
                                             WinOrLost.pack();
                                             WinOrLost.setVisible(true);
                                             firstLayer[r][c].setBackground(Color.red);
+                                            firstLayer[r][c].setForeground(Color.white);
+                                            showAll();
                                         }else {
                                             win();
                                         }
@@ -289,7 +311,7 @@
                                     }else if (end == 0){
                                         flag[r][c] = false;
                                         countingBomb ++;
-                                        secondlayer[r][c].setBackground(new Color(190, 149, 190));
+                                        secondlayer[r][c].setBackground(Color.black);
                                     }
                                     bombcount.setText(Integer.toString(countingBomb));
                                     
@@ -302,9 +324,10 @@
                 down.repaint();;
             }
             Minesweeper() {
+                frame.setLocation(600,100); 
                 measure();
                 reset();
-                WoL.setFont(new Font("Arial", Font.BOLD, mainSize / 2));
+                WoL.setFont(new Font("Courier New", Font.BOLD, mainSize / 2));
                 WoL.setBackground(Color.BLACK);
                 WoL.setForeground(Color.WHITE);
                 WoL.setOpaque(true);
@@ -327,10 +350,10 @@
                 settingsButton.setBackground(Color.black);
                 settingsButton.setForeground(Color.white);
                 settingsButton.setMargin(new Insets(0, 0, 0, 0));
-                settingsButton.setFont(new Font("Arial", Font.BOLD, mainSize / 3));
+                settingsButton.setFont(new Font("Courier New", Font.BOLD, mainSize / 3));
                 settingsButton.addActionListener(e -> {
                     if (SettingsFrame.isVisible() == false) {
-                        SettingsFrame.setLocation(200,100); 
+                        SettingsFrame.setLocation(100,100); 
                         SettingsFrame.setVisible(true);
                     }else {
                         SettingsFrame.setVisible(false);
@@ -389,7 +412,7 @@
                     }
                 });
                 DifficultyLabel.setText("Difficulty:");
-                DifficultyLabel.setFont(new Font("Arial", Font.BOLD,10));
+                DifficultyLabel.setFont(new Font("Courier New", Font.BOLD,10));
                 DifficultyLabel.setForeground(Color.white);
                 DifficultyPanel.setBackground(Color.black);
                 DifficultyPanel.setOpaque(true);
@@ -400,11 +423,11 @@
                 DifficultyPanel.add(hard);
                 DifficultyPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
                 DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,20,20,0));
-                DifficultyPanel.setPreferredSize(new Dimension(400,30));
-                DifficultyPanel.setMaximumSize(new Dimension(400,30));
+                DifficultyPanel.setPreferredSize(new Dimension(450,30));
+                DifficultyPanel.setMaximumSize(new Dimension(450,30));
                 SettingsUpPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.WHITE));
-                SettingsUpPanel.setPreferredSize(new Dimension(400,50));
-                SettingsUpPanel.setMaximumSize(new Dimension(400, 50));
+                SettingsUpPanel.setPreferredSize(new Dimension(450,50));
+                SettingsUpPanel.setMaximumSize(new Dimension(450, 50));
                 SettingsUpPanel.setBackground(Color.black);
                 SettingsUpPanel.setOpaque(true);
                 SettingsUpPanel.setLayout(new BorderLayout());
@@ -412,7 +435,7 @@
                 SettingsUpPanel.add(SettingsUpButton, BorderLayout.EAST);
                 SettingsUpLabel.setText("Settings");
                 SettingsUpLabel.setForeground(Color.white);
-                SettingsUpLabel.setFont(new Font("Arial", Font.BOLD, 30));
+                SettingsUpLabel.setFont(new Font("Courier New", Font.BOLD, 30));
                 SettingsUpLabel.setBorder(BorderFactory.createEmptyBorder(30, 20,30,0));
                 SettingsUpButton.setText("Close");
                 SettingsUpButton.setMargin(new Insets(0, 0, 0, 0));
@@ -425,14 +448,14 @@
                 SettingsUpButton.setContentAreaFilled(false);
                 SettingsUpButton.setBorder(BorderFactory.createEmptyBorder(5,10,10,20));
                 SettingsUpButton.setRolloverEnabled(false);
-                SizeLabel.setFont(new Font("Arial", Font.BOLD, 10));
+                SizeLabel.setFont(new Font("Courier New", Font.BOLD, 10));
                 SizeLabel.setText("Size:");
                 SizeLabel.setForeground(Color.WHITE);
                 Size.setPreferredSize(new Dimension(282,20));
                 SizeButton.setText("Save");
                 SizeButton.setBackground(Color.black);
                 SizeButton.setForeground(Color.white);
-                SizeButton.setFont(new Font("Arial", Font.BOLD, 10));
+                SizeButton.setFont(new Font("Courier New", Font.BOLD, 10));
                 SizeButton.setBorder(BorderFactory.createLineBorder(Color.white, 1));
                 SizeButton.addActionListener(e -> {
                     try {
@@ -453,7 +476,7 @@
                 SizePanel.add(SizeButton);
                 SizePanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
                 SettingsPanel.setLayout(new BoxLayout(SettingsPanel, BoxLayout.Y_AXIS));
-                SettingsPanel.setPreferredSize(new Dimension(400,500));
+                SettingsPanel.setPreferredSize(new Dimension(450,500));
                 SettingsPanel.add(SettingsUpPanel);
                 SettingsPanel.add(DifficultyPanel);
                 SettingsPanel.add(SizePanel);
@@ -463,11 +486,20 @@
                 SettingsFrame.setUndecorated(true);
                 SettingsFrame.getContentPane().setBackground(Color.BLACK);
                 SettingsFrame.pack();
+                close.setText("Close the game");
+                close.setBackground(Color.black);
+                close.setForeground(Color.white);
+                close.setMargin(new Insets(0, 0, 0, 0));
+                close.setFont(new Font("Courier New", Font.BOLD, mainSize / 3));
+                close.setRolloverEnabled(false);
+                close.addActionListener(e -> {
+                    System.exit(0);
+                });
                 reset.setText("Reset");
                 reset.setBackground(Color.black);
                 reset.setForeground(Color.white);
                 reset.setMargin(new Insets(0, 0, 0, 0));
-                reset.setFont(new Font("Arial", Font.BOLD, mainSize / 3));
+                reset.setFont(new Font("Courier New", Font.BOLD, mainSize / 3));
                 reset.setRolloverEnabled(false);
                 reset.addActionListener(e -> {
                     start = true;
@@ -476,20 +508,41 @@
                 });
                 up.add(settingsButton);
                 up.add(reset);
-                middle.setBackground(Color.blue);
-                middle.add(timer);
-                middle.add(bombcount);
+                up.add(close);
+                timerPanel.add(timerWord);
+                timerPanel.add(timer);
+                timerPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0,0));
+                timerPanel.setBackground(Color.white);
+                timerPanel.setOpaque(true);
+                timerWord.setText("Timer:");
+                timerWord.setForeground(Color.black);
+                timerWord.setFont(new Font("Courier New", Font.BOLD, mainSize / 2));
                 timer.setText("0");
-                timer.setBackground(Color.black);
-                timer.setForeground(Color.white);
-                timer.setFont(new Font("Arial", Font.BOLD, mainSize / 2));
+                timer.setBackground(Color.white);
+                timer.setForeground(Color.black);
+                timer.setFont(new Font("Courier New", Font.BOLD, mainSize / 2));
                 timer.setOpaque(true);
+                timer.setHorizontalAlignment(JLabel.CENTER);
+                bombCountPanel.add(bombCountWord);
+                bombCountPanel.add(bombcount);
+                bombCountPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0,0));
+                bombCountPanel.setBackground(Color.white);
+                bombCountPanel.setOpaque(true);
+                bombCountWord.setText("Bomb Count:");
+                bombCountWord.setForeground(Color.black);
+                bombCountWord.setFont(new Font("Courier New", Font.BOLD, mainSize / 2));
                 bombcount.setText(Integer.toString(countingBomb));
-                bombcount.setBackground(Color.BLACK);
-                bombcount.setForeground(Color.white);
+                bombcount.setBackground(Color.white);
+                bombcount.setForeground(Color.black);
                 bombcount.setOpaque(true);
-                bombcount.setFont(new Font("Arial", Font.BOLD, mainSize / 2));
-                down.setBackground(Color.green);
+                bombcount.setFont(new Font("Courier New", Font.BOLD, mainSize / 2));
+                bombcount.setHorizontalAlignment(JLabel.CENTER);
+                middle.setBackground(Color.BLACK);
+                middle.setLayout(new FlowLayout());
+                middle.add(timerPanel);
+                middle.add(bombCountPanel);
+                middle.setBorder(BorderFactory.createEmptyBorder(15,0,15,0));
+                middle.setBorder(BorderFactory.createLineBorder(Color.white, 1));
                 mainGame.setBackground(Color.gray);
                 mainGame.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
                 mainGame.add(up, BorderLayout.NORTH);
