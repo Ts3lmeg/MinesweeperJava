@@ -21,9 +21,11 @@
             JFrame WinOrLost = new JFrame();
             JLabel WoL = new JLabel();
             JFrame frame = new JFrame("Minesweeper");
-            JPanel main = new JPanel();
+            JPanel mainGame = new JPanel();
             JPanel up = new JPanel();
-            JButton difficulty = new JButton();
+            JButton settingsButton = new JButton();
+            JPanel DifficultyPanel = new JPanel();
+            JLabel DifficultyLabel = new JLabel();
             JButton easy = new JButton();
             JButton medium = new JButton();
             JButton hard = new JButton();
@@ -38,7 +40,8 @@
             JButton[][] firstLayer = new JButton[BoardY][BoardX];
             JButton[][] secondlayer = new JButton[BoardY][BoardX];
             int[][] value = new int[BoardX][BoardY];
-            JFrame Settings = new JFrame();
+            JFrame SettingsFrame = new JFrame();
+            JLabel SettingsUpLabel = new JLabel();
 
             Double time = 0.00;
             javax.swing.Timer Time = new javax.swing.Timer(10, e -> {
@@ -197,12 +200,12 @@
                 up.setPreferredSize(new Dimension(BoardX * 30, 20));
                 middle.setPreferredSize(new Dimension(BoardX * 30, 60));
                 down.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30));
-                main.setSize(BoardX * 30, BoardY * 30 + 90);
-                main.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30 + 80));
+                mainGame.setSize(BoardX * 30, BoardY * 30 + 90);
+                mainGame.setPreferredSize(new Dimension(BoardX * 30, BoardY * 30 + 80));
                 frame.pack();
-                if (Settings.isVisible() == true) {
-                    Point settingsLoc = difficulty.getLocationOnScreen();
-                    Settings.setLocation(settingsLoc.x - 110, settingsLoc.y);
+                if (SettingsFrame.isVisible() == true) {
+                    Point settingsLoc = settingsButton.getLocationOnScreen();
+                    SettingsFrame.setLocation(settingsLoc.x - 110, settingsLoc.y);
                 }
             }
             public void reset() {
@@ -309,19 +312,19 @@
                 
                 up.setBackground(Color.BLACK);
                 up.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
-                difficulty.setText("Difficulty");
-                difficulty.setRolloverEnabled(false);
-                difficulty.setBackground(Color.black);
-                difficulty.setForeground(Color.white);
-                difficulty.setMargin(new Insets(0, 0, 0, 0));
-                difficulty.setFont(new Font("Arial", Font.BOLD, 10));
-                difficulty.addActionListener(e -> {
-                    if (Settings.isVisible() == false) {
-                        Point settingsLoc = difficulty.getLocationOnScreen();
-                        Settings.setLocation(settingsLoc.x - 110, settingsLoc.y);
-                        Settings.setVisible(true);
+                settingsButton.setText("Settings");
+                settingsButton.setRolloverEnabled(false);
+                settingsButton.setBackground(Color.black);
+                settingsButton.setForeground(Color.white);
+                settingsButton.setMargin(new Insets(0, 0, 0, 0));
+                settingsButton.setFont(new Font("Arial", Font.BOLD, 10));
+                settingsButton.addActionListener(e -> {
+                    if (SettingsFrame.isVisible() == false) {
+                        Point settingsLoc = settingsButton.getLocationOnScreen();
+                        SettingsFrame.setLocation(settingsLoc.x - 150, settingsLoc.y);
+                        SettingsFrame.setVisible(true);
                     }else {
-                        Settings.setVisible(false);
+                        SettingsFrame.setVisible(false);
                     }
                 });
                 easy.setPreferredSize(new Dimension(100,20));
@@ -376,13 +379,24 @@
                         reset();
                     }
                 });
-
-                Settings.setUndecorated(true);
-                Settings.add(easy, BorderLayout.NORTH);
-                Settings.add(medium, BorderLayout.CENTER);
-                Settings.add(hard, BorderLayout.SOUTH);
-                Settings.setLayout(new GridLayout(3,1, 5, 5));
-                Settings.pack();
+                DifficultyLabel.setText("Difficulty:");
+                DifficultyLabel.setFont(new Font("Arial", Font.BOLD, 10));
+                DifficultyLabel.setForeground(Color.white);
+                DifficultyPanel.setBackground(Color.black);
+                DifficultyPanel.setOpaque(true);
+                DifficultyPanel.setLayout(new GridLayout(4,1));
+                DifficultyPanel.add(DifficultyLabel);
+                DifficultyPanel.add(easy);
+                DifficultyPanel.add(medium);
+                DifficultyPanel.add(hard);
+                DifficultyPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+                SettingsUpLabel.setText("Settings");
+                SettingsFrame.add(DifficultyPanel);
+                SettingsFrame.setUndecorated(true);
+                SettingsFrame.setLayout(new GridLayout(3,1, 5, 5));
+                SettingsFrame.setBackground(Color.BLACK);
+                SettingsFrame.pack();
                 reset.setText("Reset");
                 reset.setBackground(Color.black);
                 reset.setForeground(Color.white);
@@ -394,7 +408,7 @@
                     measure();
                     reset();
                 });
-                up.add(difficulty);
+                up.add(settingsButton);
                 up.add(reset);
                 middle.setBackground(Color.blue);
                 middle.add(timer);
@@ -412,12 +426,12 @@
                 down.setBackground(Color.green);
                 extraUseless.setPreferredSize(new Dimension(BoardX ,10));
 
-                main.setBackground(Color.gray);
-                main.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-                main.add(up, BorderLayout.NORTH);
-                main.add(middle, BorderLayout.CENTER);
-                main.add(down, BorderLayout.SOUTH);
-                frame.add(main);
+                mainGame.setBackground(Color.gray);
+                mainGame.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+                mainGame.add(up, BorderLayout.NORTH);
+                mainGame.add(middle, BorderLayout.CENTER);
+                mainGame.add(down, BorderLayout.SOUTH);
+                frame.add(mainGame);
                 frame.setForeground(Color.gray);
                 frame.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));
                 frame.pack();
