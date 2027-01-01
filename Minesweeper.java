@@ -49,7 +49,9 @@
             JButton[][] secondlayer = new JButton[BoardY][BoardX];
             int[][] value = new int[BoardX][BoardY];
             JFrame SettingsFrame = new JFrame();
+            JPanel SettingsUpPanel = new JPanel();
             JLabel SettingsUpLabel = new JLabel();
+            JButton SettingsUpButton = new JButton(); 
 
             Double time = 0.00;
             javax.swing.Timer Time = new javax.swing.Timer(10, e -> {
@@ -205,7 +207,7 @@
                 value = new int[BoardY][BoardX];
                 firstLayer = new JButton[BoardY][BoardX];
                 secondlayer = new JButton[BoardY][BoardX];
-                frame.setLocation(400,100); 
+                frame.setLocation(500,100); 
                 up.setPreferredSize(new Dimension(BoardX * mainSize, mainSize / 3 * 2));
                 middle.setPreferredSize(new Dimension(BoardX * mainSize, mainSize * 2));
                 down.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize));
@@ -213,8 +215,7 @@
                 mainGame.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize + (mainSize / 3) * 2 + mainSize * 2));
                 frame.pack();
                 if (SettingsFrame.isVisible() == true) {
-                    Point settingsLoc = settingsButton.getLocationOnScreen();
-                    SettingsFrame.setLocation(settingsLoc.x - 110, settingsLoc.y);
+                    SettingsFrame.setLocation(200,100); 
                 }
             }
             public void reset() {
@@ -329,8 +330,7 @@
                 settingsButton.setFont(new Font("Arial", Font.BOLD, mainSize / 3));
                 settingsButton.addActionListener(e -> {
                     if (SettingsFrame.isVisible() == false) {
-                        Point settingsLoc = settingsButton.getLocationOnScreen();
-                        SettingsFrame.setLocation(settingsLoc.x - 150, settingsLoc.y);
+                        SettingsFrame.setLocation(200,100); 
                         SettingsFrame.setVisible(true);
                     }else {
                         SettingsFrame.setVisible(false);
@@ -339,7 +339,7 @@
                 easy.setPreferredSize(new Dimension(100,20));
                 easy.setBackground(Color.black);
                 easy.setText("Easy");
-                easy.setForeground(Color.white);
+                easy.setForeground(Color.green);
                 easy.setRolloverEnabled(false);
                 easy.addActionListener(e -> {
                     if (WhichDifficulty != 1) {
@@ -356,7 +356,7 @@
                 medium.setPreferredSize(new Dimension(100,20));
                 medium.setBackground(Color.black);
                 medium.setText("Medium");
-                medium.setForeground(Color.white);
+                medium.setForeground(Color.yellow);
                 medium.setRolloverEnabled(false);
                 medium.addActionListener(e -> {
                     if (WhichDifficulty != 2) {
@@ -374,7 +374,7 @@
                 hard.setBackground(Color.black);
                 hard.setPreferredSize(new Dimension(100,20));
                 hard.setText("Hard");
-                hard.setForeground(Color.white);
+                hard.setForeground(Color.red);
                 hard.setRolloverEnabled(false);
                 hard.addActionListener(e -> {
                     if (WhichDifficulty != 3) {
@@ -399,13 +399,32 @@
                 DifficultyPanel.add(medium);
                 DifficultyPanel.add(hard);
                 DifficultyPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
-                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,20,20,0));
                 DifficultyPanel.setPreferredSize(new Dimension(400,30));
                 DifficultyPanel.setMaximumSize(new Dimension(400,30));
+                SettingsUpPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.WHITE));
+                SettingsUpPanel.setPreferredSize(new Dimension(400,50));
+                SettingsUpPanel.setMaximumSize(new Dimension(400, 50));
+                SettingsUpPanel.setBackground(Color.black);
+                SettingsUpPanel.setOpaque(true);
+                SettingsUpPanel.setLayout(new BorderLayout());
+                SettingsUpPanel.add(SettingsUpLabel, BorderLayout.WEST);
+                SettingsUpPanel.add(SettingsUpButton, BorderLayout.EAST);
                 SettingsUpLabel.setText("Settings");
                 SettingsUpLabel.setForeground(Color.white);
                 SettingsUpLabel.setFont(new Font("Arial", Font.BOLD, 30));
                 SettingsUpLabel.setBorder(BorderFactory.createEmptyBorder(30, 20,30,0));
+                SettingsUpButton.setText("Close");
+                SettingsUpButton.setMargin(new Insets(0, 0, 0, 0));
+                SettingsUpButton.setBackground(Color.black);
+                SettingsUpButton.setForeground(Color.red);
+                SettingsUpButton.addActionListener(e -> {
+                    SettingsFrame.setVisible(false);
+                });
+                SettingsUpButton.setBorder(BorderFactory.createLineBorder(Color.white, 1));
+                SettingsUpButton.setContentAreaFilled(false);
+                SettingsUpButton.setBorder(BorderFactory.createEmptyBorder(5,10,10,20));
+                SettingsUpButton.setRolloverEnabled(false);
                 SizeLabel.setFont(new Font("Arial", Font.BOLD, 10));
                 SizeLabel.setText("Size:");
                 SizeLabel.setForeground(Color.WHITE);
@@ -434,8 +453,8 @@
                 SizePanel.add(SizeButton);
                 SizePanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
                 SettingsPanel.setLayout(new BoxLayout(SettingsPanel, BoxLayout.Y_AXIS));
-                SettingsPanel.setPreferredSize(new Dimension(400,300));
-                SettingsPanel.add(SettingsUpLabel);
+                SettingsPanel.setPreferredSize(new Dimension(400,500));
+                SettingsPanel.add(SettingsUpPanel);
                 SettingsPanel.add(DifficultyPanel);
                 SettingsPanel.add(SizePanel);
                 SettingsPanel.setBackground(Color.black);
