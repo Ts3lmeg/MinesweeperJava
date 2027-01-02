@@ -14,11 +14,10 @@
             Point Loc2 = new Point();
             Border WhiteBorder = BorderFactory.createLineBorder(Color.white ,1);
             boolean start = true;
-            int end = 0, Xwidth = 300;
+            int end = 0, Xwidth = 300, mainSize = 30, WhichDifficulty = 1;
             int BoardX = 9, BoardY = 9, numBombs = 9, countingBomb = numBombs;
-            int WhichDifficulty = 1;
+            int MouseLetGo = 1;
             int[][] minesweeperValue = new int[BoardX][BoardY];
-            int mainSize = 30;
             JFrame WinOrLost = new JFrame();
             JLabel WoL = new JLabel();
             JLabel easyTime = new JLabel();
@@ -35,6 +34,11 @@
             JPanel SizePanel = new JPanel();
             JLabel SizeLabel = new JLabel();
             JButton SizeButton = new JButton();
+            JPanel ClickPanel = new JPanel();
+            JLabel ClickOnrevealLabel = new JLabel();
+            JCheckBox ClickOnrevealChechBox = new JCheckBox();
+            JLabel ClickAfterrevealLabel = new JLabel();
+            JCheckBox ClickAfterrevealChechBox = new JCheckBox();
             JFormattedTextField Size = new JFormattedTextField();
             JButton easy = new JButton();
             JButton medium = new JButton();
@@ -231,9 +235,9 @@
                 secondlayer = new JButton[BoardY][BoardX];
                 up.setPreferredSize(new Dimension(BoardX * mainSize, mainSize));
                 middle.setPreferredSize(new Dimension(BoardX * mainSize, mainSize * 2));
-                down.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize));
-                mainGame.setSize(BoardX * mainSize, BoardY * mainSize + 90);
-                mainGame.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize + (mainSize / 3) * 2 + mainSize * 2 + mainSize / 3));
+                down.setPreferredSize(new Dimension(BoardX * mainSize + 2, BoardY * mainSize + 2));
+                mainGame.setSize(BoardX * mainSize, BoardY * mainSize + 90 + 2);
+                mainGame.setPreferredSize(new Dimension(BoardX * mainSize, BoardY * mainSize + (mainSize / 3) * 2 + mainSize * 2 + mainSize / 3 + 2));
                 frame.pack();
             }
             public void reset() {
@@ -256,7 +260,7 @@
                         firstLayer[i][I].setBounds(0,0,mainSize,mainSize);
                         firstLayer[i][I].setBorder(BorderFactory.createLineBorder(Color.black, 0));
                         firstLayer[i][I].setMargin(new Insets(0, 0, 0, 0));
-                        secondlayer[i][I].setBounds(0,0,mainSize - 1,mainSize - 1);
+                        secondlayer[i][I].setBounds(0,0,mainSize,mainSize);
                         secondlayer[i][I].setVisible(true);
                         secondlayer[i][I].setBackground(Color.black);
                         secondlayer[i][I].setBorder(BorderFactory.createLineBorder(Color.white, 1));
@@ -276,13 +280,13 @@
                             @Override
                             public void mousePressed(MouseEvent e) {
                                 if (SwingUtilities.isLeftMouseButton(e) && end == 0) {
-                                    if (start == true) {
+                                    if (start == true && MouseLetGo == 1) {
                                         start = false;
                                         minesweeperSetValue(c, r);
                                         setTheValues();
                                         Time.start();
                                     }
-                                    if (flag[r][c] == false && end == 0) {
+                                    if (flag[r][c] == false && end == 0 && MouseLetGo == 1) {
                                         secondlayer[r][c].setVisible(false);
                                         zeros(c, r);
                                         if (firstLayer[r][c].getText().equals("B")) {
@@ -304,11 +308,11 @@
                                     }
                                 }
                                 if (SwingUtilities.isRightMouseButton(e)) {
-                                    if (flag[r][c] == false && end == 0) {
+                                    if (flag[r][c] == false && end == 0 && MouseLetGo == 1) {
                                         flag[r][c] = true;
                                         secondlayer[r][c].setBackground(Color.red);
                                         countingBomb --;
-                                    }else if (end == 0){
+                                    }else if (end == 0 && MouseLetGo == 1){
                                         flag[r][c] = false;
                                         countingBomb ++;
                                         secondlayer[r][c].setBackground(Color.black);
@@ -317,6 +321,50 @@
                                     
                                 }
                             }
+                            public void mouseReleased(MouseEvent e) {
+                                if (SwingUtilities.isLeftMouseButton(e) && end == 0 ) {
+                                    if (start == true && secondlayer[r][c].contains(e.getPoint()) && MouseLetGo == 2) {
+                                        start = false;
+                                        minesweeperSetValue(c, r);
+                                        setTheValues();
+                                        Time.start();
+                                    }
+                                    if (flag[r][c] == false && end == 0 && secondlayer[r][c].contains(e.getPoint())) {
+                                        secondlayer[r][c].setVisible(false);
+                                        zeros(c, r);
+                                        if (firstLayer[r][c].getText().equals("B")) {
+                                            end = 1;
+                                            Time.stop();
+                                            WoL.setText("You lost!");
+                                            music("Lose.wav");
+                                            WoL.setForeground(Color.red);
+                                            Loc2 = frame.getLocationOnScreen();
+                                            WinOrLost.setLocation(Loc2.x + Xwidth, Loc2.y);
+                                            WinOrLost.pack();
+                                            WinOrLost.setVisible(true);
+                                            firstLayer[r][c].setBackground(Color.red);
+                                            firstLayer[r][c].setForeground(Color.white);
+                                            showAll();
+                                        }else {
+                                            win();
+                                        }
+                                    }
+                                }
+                                if (SwingUtilities.isRightMouseButton(e)) {
+                                    if (flag[r][c] == false && end == 0 && MouseLetGo == 2) {
+                                        flag[r][c] = true;
+                                        secondlayer[r][c].setBackground(Color.red);
+                                        countingBomb --;
+                                    }else if (end == 0 && MouseLetGo == 2){
+                                        flag[r][c] = false;
+                                        countingBomb ++;
+                                        secondlayer[r][c].setBackground(Color.black);
+                                    }
+                                    bombcount.setText(Integer.toString(countingBomb));
+                                    
+                                }
+                            }
+
                         });
                     }
                 }
@@ -422,9 +470,9 @@
                 DifficultyPanel.add(medium);
                 DifficultyPanel.add(hard);
                 DifficultyPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
-                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(5,20,20,0));
-                DifficultyPanel.setPreferredSize(new Dimension(450,30));
-                DifficultyPanel.setMaximumSize(new Dimension(450,30));
+                DifficultyPanel.setBorder(BorderFactory.createEmptyBorder(20,20,20,5));
+                DifficultyPanel.setPreferredSize(new Dimension(450,50));
+                DifficultyPanel.setMaximumSize(new Dimension(450,50));
                 SettingsUpPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.WHITE));
                 SettingsUpPanel.setPreferredSize(new Dimension(450,50));
                 SettingsUpPanel.setMaximumSize(new Dimension(450, 50));
@@ -475,11 +523,53 @@
                 SizePanel.add(Size);
                 SizePanel.add(SizeButton);
                 SizePanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                SizePanel.setMaximumSize(new Dimension(450, 50));
+                ClickOnrevealLabel.setText("Reveal on click");
+                ClickOnrevealLabel.setFont(new Font("Courier New", Font.BOLD, 10));
+                ClickOnrevealLabel.setForeground(Color.white);
+                ClickPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
+                ClickPanel.add(ClickOnrevealLabel);
+                ClickPanel.setBackground(Color.BLACK);
+                ClickPanel.setOpaque(true);
+                ClickPanel.add(ClickOnrevealChechBox);
+                ClickPanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                ClickOnrevealChechBox.addActionListener(e -> {
+                    if (MouseLetGo == 2) {
+                    ClickOnrevealChechBox.setSelected(true);
+                    ClickAfterrevealChechBox.setSelected(false);
+                    MouseLetGo = 1;
+                }else {
+                    ClickOnrevealChechBox.setSelected(false);
+                    ClickAfterrevealChechBox.setSelected(true);
+                    MouseLetGo = 2;
+                }
+                });
+                ClickAfterrevealChechBox.addActionListener(e -> {
+                        if (MouseLetGo == 2) {
+                    ClickOnrevealChechBox.setSelected(true);
+                    ClickAfterrevealChechBox.setSelected(false);
+                    MouseLetGo = 1;
+                }else {
+                    ClickOnrevealChechBox.setSelected(false);
+                    ClickAfterrevealChechBox.setSelected(true);
+                    MouseLetGo = 2;
+                }
+                });
+                ClickAfterrevealLabel.setText("Reveal on click");
+                ClickAfterrevealLabel.setFont(new Font("Courier New", Font.BOLD, 10));
+                ClickAfterrevealLabel.setForeground(Color.white);
+                ClickPanel.add(ClickAfterrevealLabel);
+                ClickPanel.add(ClickAfterrevealChechBox);
+                if (MouseLetGo == 2) {
+                    ClickAfterrevealChechBox.setSelected(true);
+                    ClickOnrevealChechBox.setSelected(false);
+                }
                 SettingsPanel.setLayout(new BoxLayout(SettingsPanel, BoxLayout.Y_AXIS));
                 SettingsPanel.setPreferredSize(new Dimension(450,500));
                 SettingsPanel.add(SettingsUpPanel);
                 SettingsPanel.add(DifficultyPanel);
                 SettingsPanel.add(SizePanel);
+                SettingsPanel.add(ClickPanel);
                 SettingsPanel.setBackground(Color.black);
                 SettingsPanel.setOpaque(true);
                 SettingsFrame.add(SettingsPanel);
@@ -553,7 +643,6 @@
                 frame.setLayout(new FlowLayout(FlowLayout.CENTER, mainSize / 3, mainSize / 3));
                 frame.pack();
             }
-            
             public static void main(String[] args) {
                 new Minesweeper();
             }
