@@ -256,7 +256,9 @@
                         baseCell[i][I].setPreferredSize(new Dimension(mainSize,mainSize));
                         firstLayer[i][I] = new JButton();
                         firstLayer[i][I].setBackground(Color.black);;
+                        firstLayer[i][I].setRolloverEnabled(false);
                         secondlayer[i][I] = new JButton();
+                        secondlayer[i][I].setRolloverEnabled(false);
                         firstLayer[i][I].setBounds(0,0,mainSize,mainSize);
                         firstLayer[i][I].setBorder(BorderFactory.createLineBorder(Color.black, 0));
                         firstLayer[i][I].setMargin(new Insets(0, 0, 0, 0));
@@ -533,6 +535,9 @@
                 ClickPanel.setOpaque(true);
                 ClickPanel.add(ClickOnrevealChechBox);
                 ClickPanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                ClickOnrevealChechBox.setSelected(true);
+                ClickOnrevealChechBox.setBackground(Color.black);
+                ClickOnrevealChechBox.setOpaque(true);
                 ClickOnrevealChechBox.addActionListener(e -> {
                     if (MouseLetGo == 2) {
                     ClickOnrevealChechBox.setSelected(true);
@@ -558,6 +563,9 @@
                 ClickAfterrevealLabel.setText("Reveal on click");
                 ClickAfterrevealLabel.setFont(new Font("Courier New", Font.BOLD, 10));
                 ClickAfterrevealLabel.setForeground(Color.white);
+                ClickAfterrevealChechBox.setBackground(Color.BLACK);
+                ClickAfterrevealChechBox.setOpaque(true);
+
                 ClickPanel.add(ClickAfterrevealLabel);
                 ClickPanel.add(ClickAfterrevealChechBox);
                 if (MouseLetGo == 2) {
