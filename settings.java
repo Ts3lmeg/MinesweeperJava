@@ -1,6 +1,7 @@
     import java.util.*;
     import java.util.Queue;
-    import java.awt.*;
+import java.util.concurrent.Flow;
+import java.awt.*;
     import java.awt.event.*;
     import javax.sound.sampled.*;
     import javax.swing.*;
@@ -11,7 +12,7 @@
 
 public class settings {
     private Minesweeper Game;
-    
+
         int Xwidth = 300, mainSize = 30, WhichDifficulty = 1;
         int BoardX = 9, BoardY = 9, numBombs = 9, countingBomb = numBombs;
         int MouseLetGo = 1;
@@ -32,11 +33,20 @@ public class settings {
             JLabel SizeLabel = new JLabel();
             JButton SizeButton = new JButton();
             JFormattedTextField Size = new JFormattedTextField();
+
             JPanel ClickPanel = new JPanel();
             JLabel ClickOnrevealLabel = new JLabel();
             JCheckBox ClickOnrevealChechBox = new JCheckBox();
             JLabel ClickAfterrevealLabel = new JLabel();
             JCheckBox ClickAfterrevealChechBox = new JCheckBox();
+
+            JPanel MutePanel = new JPanel();
+            JLabel MuteLabel = new JLabel();
+            JCheckBox MuteCheckBox = new JCheckBox();
+            
+            JPanel ChordPanel = new JPanel();
+            JLabel ChordLabel = new JLabel();
+            JCheckBox ChordCheckBox = new JCheckBox();
 
         public settings(Minesweeper Game) {
                 this.Game = Game;
@@ -54,7 +64,7 @@ public class settings {
                         BoardX = 9;
                         BoardY = 9;
                         Game.measure();
-                        Game.reset();
+                        Game.Reset();
                         }
                 });
                 medium.setPreferredSize(new Dimension(100,20));
@@ -71,7 +81,7 @@ public class settings {
                         BoardX = 16;
                         BoardY = 16;
                         Game.measure();
-                        Game.reset();
+                        Game.Reset();
                         }
                 });
                 
@@ -89,7 +99,7 @@ public class settings {
                         BoardX = 30;
                         BoardY = 16;
                         Game.measure();
-                        Game.reset();
+                        Game.Reset();
                     }
                 });    
 
@@ -118,6 +128,8 @@ public class settings {
                 SettingsPanel.add(DifficultyPanel);
                 SettingsPanel.add(SizePanel);
                 SettingsPanel.add(ClickPanel);
+                SettingsPanel.add(MutePanel);
+                SettingsPanel.add(ChordPanel);
                 SettingsPanel.setBackground(Color.black);
                 SettingsPanel.setOpaque(true);
                 SettingsUpButton.setBorder(BorderFactory.createLineBorder(Color.white, 1));
@@ -153,7 +165,7 @@ public class settings {
                     try {
                         mainSize = Integer.parseInt(Size.getText());
                         Game.measure();
-                        Game.reset();
+                        Game.Reset();
                         return ;
                     }catch (NumberFormatException a){
                         return;
@@ -168,16 +180,18 @@ public class settings {
                 SizePanel.add(Size);
                 SizePanel.add(SizeButton);
                 SizePanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
-                SizePanel.setMaximumSize(new Dimension(450, 50));
+                SizePanel.setMaximumSize(new Dimension(450, 30));
+
                 ClickOnrevealLabel.setText("Reveal on click");
                 ClickOnrevealLabel.setFont(new Font("Courier New", Font.BOLD, 10));
                 ClickOnrevealLabel.setForeground(Color.white);
                 ClickPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
                 ClickPanel.add(ClickOnrevealLabel);
-                ClickPanel.setBackground(Color.BLACK);
+                ClickPanel.setBackground(Color.black);
                 ClickPanel.setOpaque(true);
                 ClickPanel.add(ClickOnrevealChechBox);
                 ClickPanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                ClickPanel.setMaximumSize(new Dimension(450, 35));
                 ClickOnrevealChechBox.setSelected(true);
                 ClickOnrevealChechBox.setBackground(Color.black);
                 ClickOnrevealChechBox.setOpaque(true);
@@ -215,6 +229,44 @@ public class settings {
                     ClickAfterrevealChechBox.setSelected(true);
                     ClickOnrevealChechBox.setSelected(false);
                 }
+
+                MuteLabel.setText("Mute ingame sound");
+                MuteLabel.setFont(new Font("Courier new", Font.BOLD, 10));
+                MuteLabel.setForeground(Color.white);
+                MuteCheckBox.setBackground(Color.black);
+                MuteCheckBox.addActionListener(e -> {
+                    if (MuteCheckBox.isSelected() == true) {
+                        Game.mute = true;
+                    }else {
+                        Game.mute = false;
+                    }
+                });
+                MutePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
+                MutePanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                MutePanel.setMaximumSize(new Dimension(450, 30));
+                MutePanel.setBackground(Color.BLACK);
+                MutePanel.add(MuteLabel);
+                MutePanel.add(MuteCheckBox);
+                
+                ChordLabel.setText("Chording");
+                ChordLabel.setFont(new Font("Courier new", Font.BOLD, 10));
+                ChordLabel.setForeground(Color.white);
+                ChordCheckBox.setBackground(Color.black);
+                ChordCheckBox.setSelected(true);
+                ChordCheckBox.addActionListener(e -> {
+                    if (ChordCheckBox.isSelected() == true) {
+                        Game.chord = true;
+                    }else {
+                        Game.chord = false;
+                    }
+                });
+                ChordPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
+                ChordPanel.setBorder(BorderFactory.createEmptyBorder(5,20,0,0));
+                ChordPanel.setMaximumSize(new Dimension(450, 30));
+                ChordPanel.setBackground(Color.BLACK);
+                ChordPanel.add(ChordLabel);
+                ChordPanel.add(ChordCheckBox);
+
 
                 SettingsFrame.add(SettingsPanel);
                 SettingsFrame.setUndecorated(true);

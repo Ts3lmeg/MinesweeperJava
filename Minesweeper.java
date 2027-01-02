@@ -12,9 +12,10 @@
 
         public class Minesweeper{
             settings Settings = new settings(this);
+            MinesweeperValue Values = new MinesweeperValue(this);
             Point Loc2 = new Point();
             Border WhiteBorder = BorderFactory.createLineBorder(Color.white ,1);
-            boolean start = true;
+            boolean start = true, mute = false, chord = true;
             int end = 0;
             int[][] MinesweeperValue = new int[Settings.BoardX][Settings.BoardY];
             JFrame ResultFrame = new JFrame();
@@ -24,7 +25,6 @@
             JPanel UpPanel = new JPanel();
             JButton SettingsButton = new JButton();
             JButton CloseButton = new JButton();
-            
             JButton ResetButton = new JButton();
             JPanel MiddlePanel = new JPanel();
             JPanel timerPanel = new JPanel();
@@ -38,7 +38,7 @@
             boolean[][] flag = new boolean[Settings.BoardY][Settings.BoardX];
             JButton[][] firstLayer = new JButton[Settings.BoardY][Settings.BoardX];
             JButton[][] secondlayer = new JButton[Settings.BoardY][Settings.BoardX];
-            int[][] value = new int[Settings.BoardX][Settings.BoardY];
+
 
             Double time = 0.00;
             javax.swing.Timer Time = new javax.swing.Timer(10, e -> {
@@ -53,9 +53,9 @@
                     }
                 }
             }
-
             public void music(String name) {
-                try(AudioInputStream audio = AudioSystem.getAudioInputStream(new File("Musics/" + name))) {
+                if (mute == false) {
+                    try(AudioInputStream audio = AudioSystem.getAudioInputStream(new File("Musics/" + name))) {
                     Clip clip = AudioSystem.getClip();
                     clip.open(audio);
                     clip.addLineListener(e -> {
@@ -65,18 +65,22 @@
                     });
                     FloatControl volume = (FloatControl)
                         clip.getControl(FloatControl.Type.MASTER_GAIN);
-                    volume.setValue(-18.0f);
+                    volume.setValue(-30.0f);
                     clip.start();
                 }catch(Exception e) {
                     e.printStackTrace();
                 }
+                }else {
+                    return ;
+                }
+                
             }
             public void win() {
                 if (end != 1) {
                     end = 2;
                     for (int i = 0; i < Settings.BoardY; i ++) {
                         for (int I = 0; I < Settings.BoardX; I ++) {
-                            if (MinesweeperValue[i][I] < 9 && secondlayer[i][I].isVisible() == true) {
+                            if (Values.value[i][I] < 9 && secondlayer[i][I].isVisible() == true) {
                                 end = 0;
                                 return;
                             }
@@ -97,6 +101,7 @@
                 }
             }
             public void chord(int x, int y, int num) {
+                if (chord == true) {
                 for (int a = -1; a <= 1; a ++) {
                     for (int b = -1; b <= 1; b ++) {
                         if (x + a >= 0 && x + a < Settings.BoardX && y + b >= 0 && y + b < Settings.BoardY) {
@@ -112,7 +117,7 @@
                             if (x + a >= 0 && x + a < Settings.BoardX && y + b >= 0 && y + b < Settings.BoardY) {
                                 if (flag[y + b][x + a] == false) {
                                     secondlayer[y + b][x + a].setVisible(false);
-                                    if (MinesweeperValue[y + b][x + a] >= 9) {
+                                    if (Values.value[y + b][x + a] >= 9) {
                                         end = 1;
                                         Time.stop();
                                         music("Lose.wav");
@@ -134,10 +139,11 @@
                 }
                 win();
             }
+        }
 
             public void zeros(int x, int y) {
                 Queue<int[]> queue = new LinkedList<>();
-                if (MinesweeperValue[y][x] == 0) {
+                if (Values.value[y][x] == 0) {
                     queue.offer(new int []{y, x});
                 }
                 int[] Current;
@@ -149,7 +155,7 @@
                     for (int b = -1; b <= 1; b ++) {
                         if (x + a >= 0 && x + a < Settings.BoardX && y + b >= 0 && y + b < Settings.BoardY) {
                             if (secondlayer[y + b][x + a].isVisible() && flag[y + b][x + a] == false) {
-                                if (MinesweeperValue[y + b][x + a] == 0) {
+                                if (Values.value[y + b][x + a] == 0) {
                                     queue.offer(new int[] {y + b, x + a});
                                 }
                                 secondlayer[y + b][x + a].setVisible(false);
@@ -161,44 +167,7 @@
             }
 
             }
-            public void minesweeperSetValue(int cx, int cy) {
-                Random rand = new Random();
-                MinesweeperValue = new int[Settings.BoardY][Settings.BoardX];
-                int x, y;
-                for (int i = 0; i < Settings.numBombs; i ++) {
-                    x = rand.nextInt(Settings.BoardX);
-                    y = rand.nextInt(Settings.BoardY);
-                    if ((x != cx || y != cy) && MinesweeperValue[y][x] < 9) {
-                        MinesweeperValue[y][x] = 9;
-                        for (int a = -1; a <= 1; a ++) {
-                            for (int b = -1; b <= 1; b ++) {
-                                if (x + a >= 0 && x + a < Settings.BoardX && y + b >= 0 && y + b < Settings.BoardY) {
-                                    MinesweeperValue[y + b][x + a] ++;
-                                }
-                            }
-                        }
-                    }else {
-                        i --;
-                    }
-                }
-                
-            }
-            public void setTheValues() {
-                for (int i = 0; i < Settings.BoardY; i ++) {
-                    for (int I = 0; I < Settings.BoardX; I ++) {
-                        if (MinesweeperValue[i][I] >= 9) {
-                            firstLayer[i][I].setText("B");
-                        }else if(MinesweeperValue[i][I] == 0) {
-                            firstLayer[i][I].setText("");
-                        }
-                        else {
-                            firstLayer[i][I].setText(Integer.toString(MinesweeperValue[i][I]));
-                        }
-                        firstLayer[i][I].setFont(new Font("Courier New", Font.BOLD, Settings.mainSize / 2));
-                        firstLayer[i][I].setForeground(Color.white);
-                    }
-                }
-            }
+            
             public void measure() {
                 CloseButton.setFont(new Font("Courier New", Font.BOLD, Settings.mainSize / 3));
                 ResetButton.setFont(new Font("Courier New", Font.BOLD, Settings.mainSize / 3));
@@ -207,7 +176,7 @@
                 down.setLayout(new GridLayout(Settings.BoardY,Settings.BoardX, 0, 0));
                 flag = new boolean[Settings.BoardY][Settings.BoardX];
                 baseCell = new JLayeredPane[Settings.BoardY][Settings.BoardX];
-                value = new int[Settings.BoardY][Settings.BoardX];
+                Values.value = new int[Settings.BoardY][Settings.BoardX];
                 firstLayer = new JButton[Settings.BoardY][Settings.BoardX];
                 secondlayer = new JButton[Settings.BoardY][Settings.BoardX];
                 UpPanel.setPreferredSize(new Dimension(Settings.BoardX * Settings.mainSize, Settings.mainSize));
@@ -251,7 +220,7 @@
                             @Override
                             public void mousePressed(MouseEvent e) {
                                 if (SwingUtilities.isLeftMouseButton(e) && end == 0) {
-                                    chord(c, r, MinesweeperValue[r][c]);
+                                    chord(c, r, Values.value[r][c]);
                                 }
                             }
                         });
@@ -261,8 +230,8 @@
                                 if (SwingUtilities.isLeftMouseButton(e) && end == 0) {
                                     if (start == true && Settings.MouseLetGo == 1) {
                                         start = false;
-                                        minesweeperSetValue(c, r);
-                                        setTheValues();
+                                        Values.minesweeperSetValue(c, r);
+                                        Values.setTheValues();;
                                         Time.start();
                                     }
                                     if (flag[r][c] == false && end == 0 && Settings.MouseLetGo == 1) {
@@ -304,8 +273,8 @@
                                 if (SwingUtilities.isLeftMouseButton(e) && end == 0 ) {
                                     if (start == true && secondlayer[r][c].contains(e.getPoint()) && Settings.MouseLetGo == 2) {
                                         start = false;
-                                        minesweeperSetValue(c, r);
-                                        setTheValues();
+                                        Values.minesweeperSetValue(c, r);
+                                        Values.setTheValues();;
                                         Time.start();
                                     }
                                     if (flag[r][c] == false && end == 0 && secondlayer[r][c].contains(e.getPoint())) {
